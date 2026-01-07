@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="userName"></h1>
+    <script>
+        const userName=document.getElementById("userName")
+        localStorage.setItem("username","adam")
+        const name=localStorage.getItem("username")
+        console.log(name)
+        userName.textContent=`${name}`
+        localStorage.removeItem("userName")
+        localStorage.clear()
+    </script>
+   <script>
+    const obj={
+        name:"adam",
+        age:"27",
+        details:{
+            dno:"1/120",
+            city:"Guntur"
+        }
+    }
+    localStorage.setItem("userdata",JSON.stringfy(obj));
+   </script> 
+</body>
+</html>

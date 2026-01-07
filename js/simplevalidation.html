@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="JoinForm">
+        <label>Name(must fill)</label>
+        <input type = "text"id = "nameInput"required minlength="3"><br><br>
+        <label>Email(Must contain correct form)</label>
+        <input type = "email" id = "emailInput"required><br><br>
+        <label>Age(must be number!):</label>
+        <input type = "number" id = "AgeInput"min="13"max="120"required><br><br>
+        <button>Submit</button>
+    </form>
+    <div id="Output"></div>
+    <script>
+        document.getElementById("JoinForm").addEventListener("Submit",function(e){
+            e.preventdefault();
+            const name=document.getElementById("nameInput").value;
+            const email=document.getElementById("emailInput").value;
+            const age=documnet.getElementById("AgeInput").value;
+
+            document.getElementById("Output").innerHTML=`
+               <p><Strong>Name:</Strong> $(name)</p>
+               <p><Strong>Email:</Strong> $(email)</p>
+               <p>Strong>Age:</email> $(Age)</p>
+            `;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+
+const fetchData=async
+const  callerFun=()=>{
+    const searchInput=document.getElementById("searchInput").value.trim();
+    const error=document.getElementById("error")
+    error.style.color='red'
+    if(!searchInput){
+        error.textContent="Enter City Name"
+        return
+    }
+    console.log(searchInput)
+    fetchData(searchInput)
+}

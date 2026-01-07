@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            font-size: 50px;
+            background: aqua;
+            color: white
+
+        }
+        @media (max-width:1200){
+            h1{
+                font-size:40px;
+                background: blueviolet;
+                color: white
+
+            }
+        } 
+        @media(max-width:992){
+            h1{
+                font-size:30px;
+                background: pink;
+                color:bisque
+            }
+        } 
+        @media(max-width:882){
+            h1{
+                font-size:20px;
+                background: skyblue;
+                color:aquamarine
+            }
+        } 
+        @media(max-width:772){
+            h1{
+                font-size:10px;
+                background: burlywood;
+                color:antiquewhite
+            }
+        }  
+        #box{
+            display: flex;
+            flex-direction: row;
+            gap:20px;
+        }  
+        
+        .box1{
+            height:100px;
+            width: 100px;
+            background-color: aqua;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items:center;
+        }
+        @media(max-width:768px){
+            #box{
+                display: flex;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>This is showing the responsiveness</h1>
+    <div id="box">
+        <div class="box1">box</div>
+        <div class="box1">box</div>
+        <div class="box1">box</div>
+        <div class="box1">box</div>
+    </div>     
+</body>
+</html>

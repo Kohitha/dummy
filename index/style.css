@@ -1,0 +1,26 @@
+
+#box{
+    background-color: hsl(75, 56%, 37%);
+}
+.heading{
+    color: red;
+}
+h4{
+    color:aqua;
+}
+h1{
+    text-align:center;
+    text-transform: capitalize;
+}
+#outer p{
+    font-size: 25px;
+}
+#inner p{
+    font-size: 10px;
+}
+#bhanu{
+    height: 500px;
+    width: 500px;
+    background-color:rgba(0, 255, 13, 1);
+    border-radius: 50%;
+}

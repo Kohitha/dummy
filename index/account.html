@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+}
+.container{
+    width:420px;
+    margin:50px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h2{text-align:center;}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+#strengthMeter{
+    width:100%;
+    height:10px;
+    background:#ddd;
+    border-radius:5px;
+}
+#strengthBar{
+    height:100%;
+    width:0%;
+    border-radius:5px;
+    transition:width 0.3s;
+}
+
+#strengthText{
+    font-size:13px;
+    color:#999;
+}
+
+.checkbox{
+    display:flex;
+    align-items:center;
+    font-size:14px;
+    margin-top:10px;
+}
+.checkbox input{
+    width:auto;
+    margin-right:8px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- STEP 1 -->
+<div id="step1">
+    <h2>Create Account</h2>
+
+    <input type="text" id="username" placeholder="Username (min 4 characters)">
+    <input type="email" placeholder="Email">
+
+    <label>Password</label>
+    <input type="password" id="password" oninput="checkPasswordStrength()">
+
+    <div id="strengthMeter">
+        <div id="strengthBar"></div>
+    </div>
+    <p id="strengthText">Start typing password</p>
+
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+    <div class="buttons">
+        <span></span>
+        <button onclick="nextStep()">Next</button>
+    </div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+    <h2>Student Details</h2>
+
+    <select>
+        <option value="">Select Student</option>
+        <option>UG Student</option>
+        <option>PG Student</option>
+    </select>
+
+    <input type="text" placeholder="College Name">
+    <input type="text" placeholder="Register Number">
+
+    <!-- Terms & Conditions moved here -->
+    <div class="checkbox">
+        <input type="checkbox" id="terms">
+        <label>I accept Terms & Conditions</label>
+    </div>
+
+    <div class="buttons">
+        <button onclick="prevStep()">Previous</button>
+        <button onclick="submitForm()">Submit</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+let isStrongPassword = false;
+
+function checkPasswordStrength(){
+    const password = document.getElementById("password").value;
+    const bar = document.getElementById("strengthBar");
+    const text = document.getElementById("strengthText");
+
+    let strength = 0;
+
+    if(password.length === 0){
+        bar.style.width = "0%";
+        text.textContent = "Start typing password";
+        text.style.color = "#999";
+        isStrongPassword = false;
+        return;
+    }
+
+    if(password.length >= 8) strength += 30;
+    if(/[A-Z]/.test(password)) strength += 20;
+    if(/[a-z]/.test(password)) strength += 20;
+    if(/[0-9]/.test(password)) strength += 20;
+    if(/[^A-Za-z0-9]/.test(password)) strength += 10;
+
+    bar.style.width = strength + "%";
+
+    if(strength < 50){
+        bar.style.backgroundColor = "red";
+        text.textContent = "Weak password";
+        text.style.color = "red";
+        isStrongPassword = false;
+    }
+    else if(strength < 80){
+        bar.style.backgroundColor = "orange";
+        text.textContent = "Medium password";
+        text.style.color = "orange";
+        isStrongPassword = false;
+    }
+    else{
+        bar.style.backgroundColor = "green";
+        text.textContent = "Strong password";
+        text.style.color = "green";
+        isStrongPassword = true;
+    }
+}
+
+function nextStep(){
+    const username = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if(username.length < 4){
+        alert("Username must be more than 3 characters");
+        return;
+    }
+
+    if(!isStrongPassword){
+        alert("Password must be strong (green)");
+        return;
+    }
+
+    if(pass !== confirm){
+        alert("Passwords do not match");
+        return;
+    }
+
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+function prevStep(){
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step1").classList.remove("hidden");
+}
+
+function submitForm(){
+    const terms = document.getElementById("terms").checked;
+    if(!terms){
+        alert("Please accept Terms & Conditions");
+        return;
+    }
+    alert("Registration Successful!");
+}
+</script>
+
+</body>
+</html>

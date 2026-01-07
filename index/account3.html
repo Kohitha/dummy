@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultra Secure Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- React CDN -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f6f9;
+}
+
+.container{
+  width:420px;
+  margin:50px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+h2{text-align:center;}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:#007bff;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover{background:#0056b3;}
+
+.meter{
+  height:8px;
+  background:#ddd;
+  border-radius:5px;
+}
+
+.bar{
+  height:100%;
+  border-radius:5px;
+}
+
+.weak{background:red;}
+.medium{background:orange;}
+.strong{background:green;}
+
+.checkbox{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+}
+
+.note{
+  font-size:13px;
+  color:#666;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+function App(){
+
+  const [step,setStep] = React.useState(1);
+  const [strength,setStrength] = React.useState(0);
+  const [otp,setOtp] = React.useState("");
+  const [generatedOtp] = React.useState("123456"); // demo OTP
+
+  const [form,setForm] = React.useState({
+    username:"",
+    email:"",
+    password:"",
+    confirmPassword:"",
+    terms:false
+  });
+
+  const sanitize = (value) =>
+    value.replace(/[<>]/g,"");
+
+  const handleChange = (e)=>{
+    const {name,value,type,checked} = e.target;
+    setForm({...form,[name]: type==="checkbox"? checked : sanitize(value)});
+    if(name==="password") checkStrength(value);
+  };
+
+  const checkStrength = (password)=>{
+    let score=0;
+    if(password.length>=8) score+=30;
+    if(/[A-Z]/.test(password)) score+=20;
+    if(/[a-z]/.test(password)) score+=20;
+    if(/[0-9]/.test(password)) score+=20;
+    if(/[^A-Za-z0-9]/.test(password)) score+=10;
+    setStrength(score);
+  };
+
+  const nextStep=()=>{
+    if(form.username.length<4) return alert("Username too short");
+    if(strength<80) return alert("Password not strong enough");
+    if(form.password!==form.confirmPassword) return alert("Passwords mismatch");
+    if(!form.terms) return alert("Accept Terms");
+    setStep(2);
+  };
+
+  const verifyOtp=()=>{
+    if(otp===generatedOtp){
+      setStep(3);
+    }else{
+      alert("Invalid OTP");
+    }
+  };
+
+  return(
+    <div className="container">
+
+    {/* STEP 1 REGISTER */}
+    {step===1 && (
+      <>
+      <h2>Secure Registration</h2>
+
+      <input name="username" placeholder="Username"
+        value={form.username} onChange={handleChange}/>
+
+      <input type="email" name="email" placeholder="Email"
+        value={form.email} onChange={handleChange}/>
+
+      <input type="password" name="password" placeholder="Password"
+        value={form.password} onChange={handleChange}/>
+
+      <div className="meter">
+        <div className={`bar ${strength>=80?"strong":strength>=50?"medium":"weak"}`}
+          style={{width: strength+"%"}}></div>
+      </div>
+
+      <p className="note">
+        {strength>=80?"Strong Password":"Use uppercase, number & symbol"}
+      </p>
+
+      <input type="password" name="confirmPassword"
+        placeholder="Confirm Password"
+        value={form.confirmPassword} onChange={handleChange}/>
+
+      <label className="checkbox">
+        <input type="checkbox" name="terms" onChange={handleChange}/>
+        Accept Terms & Conditions
+      </label>
+
+      <div className="checkbox">
+        <input type="checkbox" checked readOnly/>
+        I'm not a robot (reCAPTCHA)
+      </div>
+
+      <button onClick={nextStep}>Register</button>
+      </>
+    )}
+
+    {/* STEP 2 OTP */}
+    {step===2 && (
+      <>
+      <h2>Email Verification</h2>
+      <p className="note">OTP sent to your email</p>
+
+      <input placeholder="Enter OTP"
+        value={otp} onChange={(e)=>setOtp(e.target.value)}/>
+
+      <button onClick={verifyOtp}>Verify OTP</button>
+      </>
+    )}
+
+    {/* STEP 3 ADMIN APPROVAL */}
+    {step===3 && (
+      <>
+      <h2>Pending Approval</h2>
+      <p className="note">
+        ✔ Email verified<br/>
+        ⏳ Waiting for Admin Approval
+      </p>
+      <button disabled style={{background:"#aaa"}}>
+        Access Locked
+      </button>
+      </>
+    )}
+
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+
+</body>
+</html>
